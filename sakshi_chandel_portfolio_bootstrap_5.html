@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakshi Chandel | Laravel Backend Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of Sakshi Chandel, a Laravel Backend Developer with 4 years of experience building reliable backend systems, REST APIs, e-commerce applications, and business workflow automation."
+  />
+  <meta name="author" content="Sakshi Chandel" />
+  <meta name="keywords" content="Sakshi Chandel, Laravel Backend Developer, PHP Developer, REST API, MySQL, Surat, Gujarat, India" />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:title" content="Sakshi Chandel | Laravel Backend Developer" />
+  <meta
+    property="og:description"
+    content="I build reliable backend systems, business applications and powerful APIs that solve real-world problems."
+  />
+  <meta property="og:type" content="website" />
+
+  <!-- Custom Inline SVG Favicon ('SC') -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%2314b8a6' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%232dd4bf'%3ESC%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3 CSS via CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+
+  <!-- Bootstrap Icons via CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <style>
+    /* =========================================
+       Theme Design Tokens (Dark Navy Default)
+       ========================================= */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --bg-primary: #0a192f;
+      --bg-secondary: #0b1120;
+      --bg-card: rgba(17, 34, 64, 0.72);
+      --bg-card-solid: #112240;
+      --bg-nav: rgba(10, 25, 47, 0.85);
+      --bg-code: #07101f;
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent: #2dd4bf;
+      --accent-strong: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.12);
+      --accent-border: rgba(45, 212, 191, 0.28);
+
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+
+      --grid-color: rgba(45, 212, 191, 0.06);
+      --code-float: rgba(45, 212, 191, 0.14);
+      --shadow-card: 0 18px 40px -18px rgba(2, 12, 27, 0.7);
+      --badge-warn-bg: rgba(245, 158, 11, 0.1);
+      --badge-warn-text: #fcd34d;
+      --badge-warn-border: rgba(245, 158, 11, 0.28);
+    }
+
+    /* Clean Slate-White Light Theme */
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-solid: #ffffff;
+      --bg-nav: rgba(248, 250, 252, 0.88);
+      --bg-code: #0f172a;
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --accent: #0d9488;
+      --accent-strong: #0f766e;
+      --accent-soft: rgba(13, 148, 136, 0.09);
+      --accent-border: rgba(13, 148, 136, 0.28);
+
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --grid-color: rgba(13, 148, 136, 0.08);
+      --code-float: rgba(15, 23, 42, 0.11);
+      --shadow-card: 0 14px 32px -18px rgba(15, 23, 42, 0.12);
+      --badge-warn-bg: #fffbeb;
+      --badge-warn-text: #92400e;
+      --badge-warn-border: #fde68a;
+    }
+
+    /* Base Styles */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    .font-mono-code {
+      font-family: var(--font-mono);
+    }
+
+    .text-accent {
+      color: var(--accent) !important;
+    }
+
+    .text-secondary-custom {
+      color: var(--text-secondary) !important;
+    }
+
+    .text-muted-custom {
+      color: var(--text-muted) !important;
+    }
+
+    .section-alt {
+      background-color: var(--bg-secondary);
+      transition: background-color 0.3s ease;
+    }
+
+    .section-divider {
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-padding {
+      padding: 5.5rem 0;
+    }
+
+    @media (max-width: 767.98px) {
+      .section-padding {
+        padding: 4rem 0;
+      }
+    }
+
+    /* =========================================
+       Sticky Frosted-Glass Navbar
+       ========================================= */
+    .site-navbar {
+      background-color: transparent;
+      border-bottom: 1px solid transparent;
+      transition: all 0.3s ease;
+      padding: 0.9rem 0;
+    }
+
+    .site-navbar.scrolled {
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--border-subtle);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      padding: 0.65rem 0;
+    }
+
+    .brand-monogram {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 0.45rem;
+      padding: 0.25rem 0.55rem;
+      letter-spacing: 0.04em;
+    }
+
+    .site-navbar .nav-link {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 0.45rem 0.85rem !important;
+      transition: color 0.2s ease;
+    }
+
+    .site-navbar .nav-link:hover,
+    .site-navbar .nav-link.active {
+      color: var(--accent);
+    }
+
+    .theme-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 0.55rem;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .navbar-toggler {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      padding: 0.35rem 0.6rem;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: 0 0 0 0.2rem var(--accent-soft);
+    }
+
+    @media (max-width: 991.98px) {
+      .navbar-collapse {
+        background-color: var(--bg-card-solid);
+        border: 1px solid var(--border-subtle);
+        border-radius: 0.85rem;
+        padding: 1rem;
+        margin-top: 0.75rem;
+        box-shadow: var(--shadow-card);
+      }
+    }
+
+    /* =========================================
+       Buttons
+       ========================================= */
+    .btn-teal {
+      background-color: var(--accent-strong);
+      border: 1px solid var(--accent-strong);
+      color: #0a192f;
+      font-weight: 600;
+      padding: 0.72rem 1.45rem;
+      border-radius: 0.6rem;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    [data-theme="light"] .btn-teal {
+      color: #ffffff;
+    }
+
+    .btn-teal:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #0a192f;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px rgba(20, 184, 166, 0.55);
+    }
+
+    .btn-outline-custom {
+      background-color: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-weight: 500;
+      padding: 0.72rem 1.45rem;
+      border-radius: 0.6rem;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-outline-custom:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       Hero Section & Animated Code Background
+       ========================================= */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 6rem;
+      padding-bottom: 4.5rem;
+      overflow: hidden;
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 42%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 42%, #000 35%, transparent 100%);
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44rem;
+      height: 44rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .floating-code {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.55;
+      color: var(--code-float);
+      border: 1px solid var(--accent-border);
+      background-color: rgba(15, 23, 42, 0.14);
+      border-radius: 0.85rem;
+      padding: 0.9rem 1.1rem;
+      pointer-events: none;
+      user-select: none;
+      white-space: pre;
+      opacity: 0.75;
+    }
+
+    [data-theme="light"] .floating-code {
+      background-color: rgba(255, 255, 255, 0.55);
+      border-color: rgba(13, 148, 136, 0.16);
+    }
+
+    .code-pos-1 {
+      top: 14%;
+      left: 3%;
+      animation: floatY 9s ease-in-out infinite;
+    }
+
+    .code-pos-2 {
+      top: 19%;
+      right: 4%;
+      animation: floatYReverse 11s ease-in-out infinite;
+    }
+
+    .code-pos-3 {
+      bottom: 13%;
+      right: 6%;
+      animation: floatY 10s ease-in-out infinite;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes floatYReverse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(12px); }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 0.35rem 0.95rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--text-primary);
+    }
+
+    .highlight-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.65rem;
+      padding: 0.65rem 0.95rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      height: 100%;
+    }
+
+    .dot-accent {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* =========================================
+       Section Headers & Cards
+       ========================================= */
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .portfolio-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 1.65rem;
+      height: 100%;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 0.65rem;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    /* Code Profile Card (About Section) */
+    .code-card {
+      background-color: var(--bg-code);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .code-card-header {
+      background-color: rgba(2, 6, 23, 0.65);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .window-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .code-card pre {
+      margin: 0;
+      padding: 1.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.75;
+      color: #cbd5e1;
+      overflow-x: auto;
+    }
+
+    /* =========================================
+       Vertical Experience Timeline
+       ========================================= */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background-color: var(--border-subtle);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.25rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2rem;
+      top: 1.4rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: var(--bg-primary);
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .period-badge {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 0.3rem 0.8rem;
+      white-space: nowrap;
+    }
+
+    /* =========================================
+       Project Cards & Badges
+       ========================================= */
+    .tech-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.4rem;
+      padding: 0.25rem 0.6rem;
+    }
+
+    .note-badge-private {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--badge-warn-text);
+      background-color: var(--badge-warn-bg);
+      border: 1px solid var(--badge-warn-border);
+      border-radius: 0.55rem;
+      padding: 0.6rem 0.85rem;
+    }
+
+    .note-badge-placeholder {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background-color: transparent;
+      border: 1px dashed var(--border-strong);
+      border-radius: 0.55rem;
+      padding: 0.6rem 0.85rem;
+    }
+
+    .features-panel {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.85rem;
+      padding: 1.4rem;
+      height: 100%;
+    }
+
+    /* =========================================
+       Contact Section
+       ========================================= */
+    .contact-item-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.85rem;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      height: 100%;
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-item-card:hover {
+      border-color: var(--accent-border);
+    }
+
+    .copy-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 0.45rem;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    /* Toast feedback */
+    .copy-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1080;
+      background-color: var(--bg-card-solid);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-border);
+      border-radius: 0.65rem;
+      padding: 0.65rem 1.1rem;
+      font-size: 0.86rem;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       Scroll Reveal Animation
+       ========================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Frosted-Glass Navbar -->
+  <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top site-navbar" aria-label="Primary Navigation">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#top">
+        <span class="brand-monogram">SC</span>
+        <span class="fw-semibold" style="color: var(--text-primary);">Sakshi Chandel</span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button
+          type="button"
+          id="themeToggle"
+          class="theme-toggle-btn"
+          aria-label="Toggle dark and light theme"
+          title="Switch Theme"
+        >
+          <i class="bi bi-sun-fill" id="themeIcon"></i>
+        </button>
+
+        <a href="#contact" class="btn btn-teal d-none d-sm-inline-flex py-2 px-3 fs-6" style="font-size: 0.88rem !important;">
+          Let's Connect
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <i class="bi bi-list fs-4"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2 justify-content-lg-center" id="navbarNav">
+        <ul class="navbar-nav gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- =========================================
+         1. HERO SECTION
+         ========================================= -->
+    <section id="top" class="hero-section">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <!-- Subtle floating code snippets -->
+      <div class="floating-code code-pos-1 d-none d-xl-block" aria-hidden="true">Route::middleware('auth:sanctum')
+  ->prefix('v1')
+  ->group(function () {
+    Route::apiResource('leaves', LeaveController::class);
+  });</div>
+
+      <div class="floating-code code-pos-2 d-none d-lg-block" aria-hidden="true">public function syncAttendance(array $logs): JsonResponse
+{
+    $synced = $this->attendance->process($logs);
+    return response()->json(['synced' => $synced]);
+}</div>
+
+      <div class="floating-code code-pos-3 d-none d-xl-block" aria-hidden="true">DB::transaction(function () use ($payroll) {
+    $payroll->calculateFromAttendance();
+    $payroll->save();
+});</div>
+
+      <div class="container position-relative" style="z-index: 2;">
+        <div class="row">
+          <div class="col-lg-9">
+            <div class="hero-eyebrow mb-4">
+              <i class="bi bi-terminal"></i>
+              <span>Laravel Backend Developer</span>
+            </div>
+
+            <h1 class="hero-title mb-2">SAKSHI CHANDEL</h1>
+            <p class="fs-4 fw-medium text-accent mb-4">Laravel Backend Developer</p>
+
+            <p class="fs-5 text-secondary-custom mb-5" style="max-width: 680px;">
+              "I build reliable backend systems, business applications and powerful APIs that solve real-world problems."
+            </p>
+
+            <!-- Highlight Pills -->
+            <div class="row g-3 mb-5" style="max-width: 720px;">
+              <div class="col-sm-6">
+                <div class="highlight-pill">
+                  <span class="dot-accent"></span>
+                  <span>4 Years of Development Experience</span>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="highlight-pill">
+                  <span class="dot-accent"></span>
+                  <span>Laravel &amp; PHP Backend Development</span>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="highlight-pill">
+                  <span class="dot-accent"></span>
+                  <span>API &amp; Third-Party Integrations</span>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="highlight-pill">
+                  <span class="dot-accent"></span>
+                  <span>Business Workflow Automation</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Primary Actions (No Download Resume button per requirements) -->
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#projects" class="btn btn-teal">
+                <span>Explore My Work</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+              <a href="#contact" class="btn btn-outline-custom">
+                <span>Let's Connect</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         2. ABOUT ME
+         ========================================= -->
+    <section id="about" class="section-padding section-divider">
+      <div class="container">
+        <div class="row mb-5 reveal">
+          <div class="col-lg-8">
+            <p class="section-eyebrow">01. About Me</p>
+            <h2 class="section-title">Engineering practical backend solutions.</h2>
+          </div>
+        </div>
+
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-7 reveal">
+            <p class="text-secondary-custom fs-6 fs-md-5 mb-4">
+              I am a Laravel Backend Developer with 4 years of experience in building and maintaining web applications. My expertise includes Laravel, PHP, MySQL, REST APIs, e-commerce applications and third-party integrations.
+            </p>
+            <p class="text-secondary-custom fs-6 fs-md-5 mb-4">
+              I enjoy understanding real business problems and transforming requirements into practical technical solutions. I have hands-on experience customizing a Project Management System with employee management, attendance, payroll, performance and asset management workflows.
+            </p>
+            <p class="text-secondary-custom fs-6 fs-md-5 mb-0">
+              I am continuously exploring new technologies and looking forward to collaborating on challenging projects.
+            </p>
+          </div>
+
+          <div class="col-lg-5 reveal">
+            <div class="code-card">
+              <div class="code-card-header">
+                <div class="d-flex gap-2">
+                  <span class="window-dot" style="background: #475569;"></span>
+                  <span class="window-dot" style="background: #475569;"></span>
+                  <span class="window-dot" style="background: #14b8a6;"></span>
+                </div>
+                <span class="font-mono-code small text-secondary">DeveloperProfile.php</span>
+                <span style="width: 36px;"></span>
+              </div>
+              <pre><code><span style="color:#2dd4bf;">&lt;?php</span>
+
+<span style="color:#2dd4bf;">return</span> [
+    <span style="color:#7dd3fc;">'name'</span>       =&gt; <span style="color:#6ee7b7;">'Sakshi Chandel'</span>,
+    <span style="color:#7dd3fc;">'role'</span>       =&gt; <span style="color:#6ee7b7;">'Laravel Backend Developer'</span>,
+    <span style="color:#7dd3fc;">'experience'</span> =&gt; <span style="color:#6ee7b7;">'4 Years'</span>,
+    <span style="color:#7dd3fc;">'location'</span>   =&gt; <span style="color:#6ee7b7;">'Surat, Gujarat, India'</span>,
+    <span style="color:#7dd3fc;">'core_stack'</span> =&gt; [
+        <span style="color:#6ee7b7;">'Laravel'</span>, <span style="color:#6ee7b7;">'PHP'</span>, <span style="color:#6ee7b7;">'MySQL'</span>, <span style="color:#6ee7b7;">'REST APIs'</span>
+    ],
+    <span style="color:#7dd3fc;">'focus'</span>      =&gt; <span style="color:#6ee7b7;">'Clean Code &amp; Workflows'</span>,
+];</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         3. TECHNICAL SKILLS
+         ========================================= -->
+    <section id="skills" class="section-padding section-divider section-alt">
+      <div class="container">
+        <div class="row mb-5 reveal">
+          <div class="col-lg-8">
+            <p class="section-eyebrow">02. Technical Skills</p>
+            <h2 class="section-title">Tools &amp; technologies I work with.</h2>
+            <p class="text-muted-custom mt-3 mb-0">
+              Categorized capabilities focused on reliable backend architecture, database integrity, and practical integrations.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Backend -->
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="portfolio-card">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="icon-box"><i class="bi bi-hdd-stack"></i></div>
+                <h3 class="h5 fw-semibold mb-0">Backend</h3>
+              </div>
+              <p class="small text-muted-custom mb-4">Core server-side engineering and clean architectural patterns.</p>
+              <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                <li class="d-flex align-items-center gap-2 text-secondary-custom"><span class="dot-accent"></span>PHP</li>
+                <li class="d-flex align-items-center gap-2 text-secondary-custom"><span class="dot-accent"></span>Laravel</li>
+                <li class="d-flex align-items-center gap-2 text-secondary-custom"><span class="dot-accent"></span>REST API Development</li>
+                <li class="d-flex align-items-center gap-2 text-secondary-custom"><span class="dot-accent"></span>Backend Architecture</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Database -->
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="portfolio-card">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="icon-box"><i class="bi bi-database"></i></div>
+                <h3 class="h5 fw-semibold mb-0">Database</h3>
+              </div>
+              <p class="small text-muted-custom mb-4">Relational data modeling, query optimization, and schema design.</p>
+              <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                <li class="d-flex align-items-center gap-2 text-secondary-custom"><span class="dot-accent"></span>MySQL</li>
+                <li class="d-flex align-items-center gap-2 text-secondary-custom"><span class="dot-accent"></span>Database Design</li>
+                <li class="d-flex align-items-center gap-2 text-secondary-custom"><span class="dot-accent"></span>SQL</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Frontend -->
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="portfolio-card">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="icon-box"><i class="bi bi-code-slash"></i></div>
+                <h3 class="h5 fw-semibold mb-0">Frontend</h3>
+              </div>
+              <p class="small text-muted-custom mb-4">Practical UI integration and dynamic client-side scripting.</p>
+              <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                <li class="d-flex align-items-center gap-2 text-secondary-custom"><span class="dot-accent"></span>JavaScript</li>
+                <li class="d-flex align-items-center gap-2 text-secondary-custom"><span class="dot-accent"></span>jQuery</li>
+                <li class="d-flex align-items-center gap-2 text-secondary-custom"><span class="dot-accent"></span>Bootstrap</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tools -->
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="portfolio-card">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="icon-box"><i class="bi bi-git"></i></div>
+                <h3 class="h5 fw-semibold mb-0">Tools</h3>
+              </div>
+              <p class="small text-muted-custom mb-4">Version control and collaborative engineering workflows.</p>
+              <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                <li class="d-flex align-items-center gap-2 text-secondary-custom"><span class="dot-accent"></span>Git</li>
+                <li class="d-flex align-items-center gap-2 text-secondary-custom"><span class="dot-accent"></span>GitHub</li>
+                <li class="d-flex align-items-center gap-2 text-secondary-custom"><span class="dot-accent"></span>GitLab</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Integrations -->
+          <div class="col-md-12 col-lg-8 reveal">
+            <div class="portfolio-card">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="icon-box"><i class="bi bi-plug"></i></div>
+                <h3 class="h5 fw-semibold mb-0">Integrations</h3>
+              </div>
+              <p class="small text-muted-custom mb-4">Connecting applications with external services, hardware devices, and AI capabilities.</p>
+              <div class="row g-2">
+                <div class="col-sm-6">
+                  <div class="d-flex align-items-center gap-2 text-secondary-custom">
+                    <span class="dot-accent"></span>Third-party API Integration
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="d-flex align-items-center gap-2 text-secondary-custom">
+                    <span class="dot-accent"></span>Payment Gateway Integration
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="d-flex align-items-center gap-2 text-secondary-custom">
+                    <span class="dot-accent"></span>Biometric Device Integration
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="d-flex align-items-center gap-2 text-secondary-custom">
+                    <span class="dot-accent"></span>AI Integration
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         4. PROFESSIONAL EXPERIENCE
+         ========================================= -->
+    <section id="experience" class="section-padding section-divider">
+      <div class="container">
+        <div class="row mb-5 reveal">
+          <div class="col-lg-8">
+            <p class="section-eyebrow">03. Professional Experience</p>
+            <h2 class="section-title">Where I have contributed.</h2>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-9">
+            <div class="timeline">
+              <!-- WeeTech Solution Pvt. Ltd. -->
+              <div class="timeline-item reveal">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="portfolio-card">
+                  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-start gap-2 mb-4">
+                    <div>
+                      <h3 class="h5 fw-bold mb-1">
+                        <i class="bi bi-building text-accent me-2"></i>WeeTech Solution Pvt. Ltd.
+                      </h3>
+                      <p class="text-accent fw-medium mb-0">Laravel Developer</p>
+                    </div>
+                    <span class="period-badge align-self-start">
+                      <i class="bi bi-calendar3 me-1"></i>July 2025 – Present
+                    </span>
+                  </div>
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom">
+                      <span class="dot-accent mt-2"></span>
+                      <span>Developing and customizing a company-specific Project Management System based on Worksuite PMS.</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom">
+                      <span class="dot-accent mt-2"></span>
+                      <span>Leave Management.</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom">
+                      <span class="dot-accent mt-2"></span>
+                      <span>Biometric Device Attendance Integration.</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom">
+                      <span class="dot-accent mt-2"></span>
+                      <span>Attendance-Based Salary Calculation.</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom">
+                      <span class="dot-accent mt-2"></span>
+                      <span>Performance Management.</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom">
+                      <span class="dot-accent mt-2"></span>
+                      <span>Asset Management.</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom">
+                      <span class="dot-accent mt-2"></span>
+                      <span>AI Integration in Leave Management.</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom">
+                      <span class="dot-accent mt-2"></span>
+                      <span>Requirement Analysis and Technical Solution Planning.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Sridix Technology -->
+              <div class="timeline-item reveal">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="portfolio-card">
+                  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-start gap-2 mb-4">
+                    <div>
+                      <h3 class="h5 fw-bold mb-1">
+                        <i class="bi bi-building text-accent me-2"></i>Sridix Technology
+                      </h3>
+                      <p class="text-accent fw-medium mb-0">Laravel Developer</p>
+                    </div>
+                    <span class="period-badge align-self-start">
+                      <i class="bi bi-calendar3 me-1"></i>July 2023 – 2025
+                    </span>
+                  </div>
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom">
+                      <span class="dot-accent mt-2"></span>
+                      <span>Laravel-based application development and maintenance.</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom">
+                      <span class="dot-accent mt-2"></span>
+                      <span>Backend functionality development.</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom">
+                      <span class="dot-accent mt-2"></span>
+                      <span>Web application and API-related development.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         5. FEATURED PROJECTS
+         ========================================= -->
+    <section id="projects" class="section-padding section-divider section-alt">
+      <div class="container">
+        <div class="row mb-5 reveal">
+          <div class="col-lg-8">
+            <p class="section-eyebrow">04. Featured Projects</p>
+            <h2 class="section-title">Selected backend systems &amp; applications.</h2>
+            <p class="text-muted-custom mt-3 mb-0">
+              Focused on real business workflows, reliable APIs, and maintainable Laravel architecture. Confidential employer data and proprietary source code are omitted.
+            </p>
+          </div>
+        </div>
+
+        <div class="d-flex flex-column gap-4">
+          <!-- Project 1 -->
+          <article class="portfolio-card p-4 p-lg-5 reveal">
+            <div class="row g-4 align-items-start">
+              <div class="col-lg-7">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                  <span class="font-mono-code small fw-semibold px-2 py-1 rounded" style="background: var(--accent-soft); color: var(--accent);">
+                    Project 01
+                  </span>
+                  <span class="tech-badge">Laravel</span>
+                  <span class="tech-badge">PHP</span>
+                  <span class="tech-badge">MySQL</span>
+                  <span class="tech-badge">Worksuite PMS</span>
+                </div>
+
+                <h3 class="h3 fw-bold mb-3">Customized Project Management System</h3>
+                <p class="text-secondary-custom mb-4">
+                  A customized employee and business management platform designed to support internal company operations.
+                </p>
+
+                <div class="p-3 rounded-3 mb-4" style="background: var(--bg-secondary); border: 1px solid var(--accent-border);">
+                  <span class="fw-semibold text-accent">Highlight: </span>
+                  <span class="text-secondary-custom small">
+                    Customizing and developing business-specific workflows over approximately 1.5 years.
+                  </span>
+                </div>
+
+                <div class="note-badge-private">
+                  <i class="bi bi-lock-fill flex-shrink-0 mt-1"></i>
+                  <span>Internal enterprise system — screenshots, employee records, and proprietary source code omitted.</span>
+                </div>
+              </div>
+
+              <div class="col-lg-5">
+                <div class="features-panel">
+                  <h4 class="section-eyebrow mb-3">Key Features</h4>
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom small">
+                      <i class="bi bi-check2-circle text-accent mt-1"></i><span>Leave Management</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom small">
+                      <i class="bi bi-check2-circle text-accent mt-1"></i><span>Biometric Attendance Integration</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom small">
+                      <i class="bi bi-check2-circle text-accent mt-1"></i><span>Salary Calculation</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom small">
+                      <i class="bi bi-check2-circle text-accent mt-1"></i><span>Performance Management</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom small">
+                      <i class="bi bi-check2-circle text-accent mt-1"></i><span>Asset Management</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom small">
+                      <i class="bi bi-check2-circle text-accent mt-1"></i><span>AI Integration in Leave Management</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="portfolio-card p-4 p-lg-5 reveal">
+            <div class="row g-4 align-items-start">
+              <div class="col-lg-7">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                  <span class="font-mono-code small fw-semibold px-2 py-1 rounded" style="background: var(--accent-soft); color: var(--accent);">
+                    Project 02
+                  </span>
+                  <span class="tech-badge">Laravel</span>
+                  <span class="tech-badge">PHP</span>
+                  <span class="tech-badge">MySQL</span>
+                  <span class="tech-badge">APIs</span>
+                </div>
+
+                <h3 class="h3 fw-bold mb-3">E-commerce Web Applications</h3>
+                <p class="text-secondary-custom mb-4">
+                  Development of e-commerce applications with backend functionality, business logic and third-party integrations.
+                </p>
+
+                <div class="note-badge-placeholder">
+                  <i class="bi bi-link-45deg flex-shrink-0 mt-1"></i>
+                  <span>[Add specific project link / case study details]</span>
+                </div>
+              </div>
+
+              <div class="col-lg-5">
+                <div class="features-panel">
+                  <h4 class="section-eyebrow mb-3">Scope &amp; Focus</h4>
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom small">
+                      <i class="bi bi-check2-circle text-accent mt-1"></i><span>Backend Business Logic &amp; Workflows</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom small">
+                      <i class="bi bi-check2-circle text-accent mt-1"></i><span>MySQL Relational Data Modeling</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom small">
+                      <i class="bi bi-check2-circle text-accent mt-1"></i><span>Third-Party Service Integrations</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="portfolio-card p-4 p-lg-5 reveal">
+            <div class="row g-4 align-items-start">
+              <div class="col-lg-7">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                  <span class="font-mono-code small fw-semibold px-2 py-1 rounded" style="background: var(--accent-soft); color: var(--accent);">
+                    Project 03
+                  </span>
+                  <span class="tech-badge">Laravel</span>
+                  <span class="tech-badge">REST APIs</span>
+                  <span class="tech-badge">PHP</span>
+                </div>
+
+                <h3 class="h3 fw-bold mb-3">API &amp; Third-Party Integrations</h3>
+                <p class="text-secondary-custom mb-4">
+                  Backend API development and integration of external services, including payment gateway integrations.
+                </p>
+
+                <div class="note-badge-placeholder">
+                  <i class="bi bi-file-earmark-code flex-shrink-0 mt-1"></i>
+                  <span>[Add specific API integration details / docs]</span>
+                </div>
+              </div>
+
+              <div class="col-lg-5">
+                <div class="features-panel">
+                  <h4 class="section-eyebrow mb-3">Scope &amp; Focus</h4>
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom small">
+                      <i class="bi bi-check2-circle text-accent mt-1"></i><span>RESTful API Development</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom small">
+                      <i class="bi bi-check2-circle text-accent mt-1"></i><span>Payment Gateway Integration</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 text-secondary-custom small">
+                      <i class="bi bi-check2-circle text-accent mt-1"></i><span>External Service Connectivity</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         6. WHAT I CAN HELP WITH (SERVICES)
+         ========================================= -->
+    <section id="services" class="section-padding section-divider">
+      <div class="container">
+        <div class="row mb-5 reveal">
+          <div class="col-lg-8">
+            <p class="section-eyebrow">05. What I Can Help With</p>
+            <h2 class="section-title">Services for startups, teams &amp; clients.</h2>
+            <p class="text-muted-custom mt-3 mb-0">
+              Available for part-time, contract-based, and collaborative Laravel backend development.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="portfolio-card">
+              <div class="icon-box mb-3"><i class="bi bi-server"></i></div>
+              <h3 class="h5 fw-semibold mb-2">Laravel Backend Development</h3>
+              <p class="small text-muted-custom mb-0">Building scalable, maintainable server-side applications tailored to real business workflows.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="portfolio-card">
+              <div class="icon-box mb-3"><i class="bi bi-layers"></i></div>
+              <h3 class="h5 fw-semibold mb-2">REST API Development</h3>
+              <p class="small text-muted-custom mb-0">Designing clean, reliable APIs for web platforms, mobile apps, and internal services.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="portfolio-card">
+              <div class="icon-box mb-3"><i class="bi bi-wrench-adjustable"></i></div>
+              <h3 class="h5 fw-semibold mb-2">Existing Laravel Project Maintenance</h3>
+              <p class="small text-muted-custom mb-0">Supporting, extending, and stabilizing live Laravel codebases with minimal disruption.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="portfolio-card">
+              <div class="icon-box mb-3"><i class="bi bi-bug"></i></div>
+              <h3 class="h5 fw-semibold mb-2">Bug Fixing and Debugging</h3>
+              <p class="small text-muted-custom mb-0">Diagnosing root causes, resolving backend bottlenecks, and ensuring smooth operation.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="portfolio-card">
+              <div class="icon-box mb-3"><i class="bi bi-plug"></i></div>
+              <h3 class="h5 fw-semibold mb-2">Third-Party API Integration</h3>
+              <p class="small text-muted-custom mb-0">Connecting payment gateways, biometric devices, AI tools, and external SaaS APIs.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="portfolio-card">
+              <div class="icon-box mb-3"><i class="bi bi-cart3"></i></div>
+              <h3 class="h5 fw-semibold mb-2">E-commerce Backend Development</h3>
+              <p class="small text-muted-custom mb-0">Implementing robust product, order, and checkout backend logic with MySQL.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="portfolio-card">
+              <div class="icon-box mb-3"><i class="bi bi-briefcase"></i></div>
+              <h3 class="h5 fw-semibold mb-2">Custom Business Management Systems</h3>
+              <p class="small text-muted-custom mb-0">Customizing PMS, HR, attendance, payroll, and asset workflows to fit company operations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         7. CONTACT SECTION
+         ========================================= -->
+    <section id="contact" class="section-padding section-divider section-alt">
+      <div class="container">
+        <div class="portfolio-card p-4 p-md-5 reveal">
+          <div class="row mb-4">
+            <div class="col-lg-8">
+              <p class="section-eyebrow">06. Contact</p>
+              <h2 class="section-title">Have a project in mind? Let's build something meaningful together.</h2>
+              <p class="text-muted-custom mt-3 mb-0">
+                Sakshi Chandel &mdash; Open to discussing Laravel backend development, API integrations, and contract or part-time collaborations.
+              </p>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <!-- Email -->
+            <div class="col-md-6">
+              <div class="contact-item-card">
+                <div class="d-flex align-items-center gap-3 overflow-hidden">
+                  <div class="icon-box"><i class="bi bi-envelope"></i></div>
+                  <div class="overflow-hidden">
+                    <div class="font-mono-code small text-muted-custom">Email</div>
+                    <a
+                      href="mailto:sakshichandel110@gmail.com"
+                      class="fw-medium text-decoration-none text-truncate d-block"
+                      style="color: var(--text-primary);"
+                    >
+                      sakshichandel110@gmail.com
+                    </a>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="sakshichandel110@gmail.com"
+                  aria-label="Copy email address"
+                  title="Copy Email"
+                >
+                  <i class="bi bi-clipboard"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="col-md-6">
+              <div class="contact-item-card">
+                <div class="d-flex align-items-center gap-3 overflow-hidden">
+                  <div class="icon-box"><i class="bi bi-telephone"></i></div>
+                  <div class="overflow-hidden">
+                    <div class="font-mono-code small text-muted-custom">Phone</div>
+                    <a
+                      href="tel:+919316072856"
+                      class="fw-medium text-decoration-none d-block"
+                      style="color: var(--text-primary);"
+                    >
+                      +91 9316072856
+                    </a>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="+91 9316072856"
+                  aria-label="Copy phone number"
+                  title="Copy Phone"
+                >
+                  <i class="bi bi-clipboard"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- LinkedIn -->
+            <div class="col-md-6">
+              <a
+                href="https://www.linkedin.com/in/sakshi-chandel-61a7a3269/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-item-card text-decoration-none"
+              >
+                <div class="d-flex align-items-center gap-3 overflow-hidden">
+                  <div class="icon-box"><i class="bi bi-linkedin"></i></div>
+                  <div class="overflow-hidden">
+                    <div class="font-mono-code small text-muted-custom">LinkedIn</div>
+                    <span class="fw-medium d-block text-truncate" style="color: var(--text-primary);">
+                      linkedin.com/in/sakshi-chandel-61a7a3269
+                    </span>
+                  </div>
+                </div>
+                <i class="bi bi-box-arrow-up-right text-muted-custom flex-shrink-0"></i>
+              </a>
+            </div>
+
+            <!-- Location -->
+            <div class="col-md-6">
+              <div class="contact-item-card">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="icon-box"><i class="bi bi-geo-alt"></i></div>
+                  <div>
+                    <div class="font-mono-code small text-muted-custom">Location</div>
+                    <span class="fw-medium" style="color: var(--text-primary);">
+                      Surat, Gujarat, India
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Action Buttons -->
+          <div class="d-flex flex-wrap gap-3 pt-2">
+            <a href="mailto:sakshichandel110@gmail.com" class="btn btn-teal">
+              <i class="bi bi-envelope"></i>
+              <span>Email Me</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/sakshi-chandel-61a7a3269/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline-custom"
+            >
+              <i class="bi bi-linkedin"></i>
+              <span>LinkedIn Profile</span>
+            </a>
+            <a href="tel:+919316072856" class="btn btn-outline-custom">
+              <i class="bi bi-telephone"></i>
+              <span>Call Now</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================
+       8. FOOTER
+       ========================================= -->
+  <footer class="section-divider py-4">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+        <div class="text-center text-md-start">
+          <p class="fw-semibold mb-1" style="color: var(--text-primary);">
+            Sakshi Chandel <span class="text-muted-custom mx-1">|</span> Laravel Backend Developer
+          </p>
+          <p class="small text-muted-custom mb-0">
+            Building solutions through clean code and practical thinking.
+          </p>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <span class="font-mono-code small text-muted-custom">
+            &copy; <span id="currentYear"></span> Sakshi Chandel
+          </span>
+          <a
+            href="#top"
+            class="theme-toggle-btn text-decoration-none"
+            aria-label="Back to top"
+            title="Back to top"
+          >
+            <i class="bi bi-arrow-up"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Feedback for Copy-to-Clipboard -->
+  <div id="copyToast" class="copy-toast" role="status" aria-live="polite">
+    <i class="bi bi-check-circle-fill text-accent me-2"></i>
+    <span id="copyToastText">Copied to clipboard!</span>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle via CDN -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Vanilla JS: Theme Toggle, Navbar Scroll, Scroll Reveal, Copy-to-Clipboard -->
+  <script>
+    (function () {
+      // 1. Dynamic current year in footer
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // 2. Dark / Light theme toggle persisted in localStorage
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        localStorage.setItem('portfolio-theme', theme);
+        if (theme === 'light') {
+          themeIcon.className = 'bi bi-moon-stars-fill';
+        } else {
+          themeIcon.className = 'bi bi-sun-fill';
+        }
+      }
+
+      applyTheme(savedTheme);
+
+      themeToggle.addEventListener('click', function () {
+        const nextTheme = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+      });
+
+      // 3. Sticky frosted-glass navbar scroll effect
+      const navbar = document.getElementById('mainNavbar');
+      function handleNavbarScroll() {
+        if (window.scrollY > 24) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+      handleNavbarScroll();
+
+      // Auto-close mobile collapse menu when clicking a nav link
+      const navCollapseEl = document.getElementById('navbarNav');
+      const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navCollapseEl, { toggle: false });
+      document.querySelectorAll('#navbarNav .nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (window.innerWidth < 992) {
+            bsCollapse.hide();
+          }
+        });
+      });
+
+      // 4. Scroll-reveal animations using IntersectionObserver
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add('visible');
+        });
+      }
+
+      // 5. Copy-to-clipboard with toast notification (iFrame-safe fallback)
+      const toastEl = document.getElementById('copyToast');
+      const toastTextEl = document.getElementById('copyToastText');
+      let toastTimer;
+
+      function showToast(message) {
+        toastTextEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
+
+      function copyText(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied: ' + text);
+        } catch (err) {
+          showToast('Could not copy automatically.');
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const val = btn.getAttribute('data-copy');
+          if (val) copyText(val);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
